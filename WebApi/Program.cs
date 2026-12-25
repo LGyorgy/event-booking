@@ -25,7 +25,7 @@ List<Event> eventList = [
 
 app.MapGet("/events", () => eventList);
 
-app.MapGet("/events/{id:int}", (int id) =>
+app.MapGet("/events/{id}", (int id) =>
 {
     var @event = eventList.FirstOrDefault(e => e.Id == id);
     if (@event is null)
