@@ -20,7 +20,7 @@ app.UseHttpsRedirection();
 List<Event> eventList = [
         new Event() { Id = 1, Title = "Sample Event" },
         new Event() { Id = 2, Title = "Dance Party" },
-        new Event() { Id = 3, Title = "Christmass Dinner" }
+        new Event() { Id = 3, Title = "Christmas Dinner" }
     ];
 
 app.MapGet("/events", () => eventList);
