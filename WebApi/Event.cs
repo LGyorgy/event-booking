@@ -1,8 +1,9 @@
 ﻿namespace WebApi
 {
-    public class Event
+    public record Event
     {
-        public int Id;
+        public int Id { get; set; }
+
         public string Title { get; set; } = string.Empty;
     }
 }
