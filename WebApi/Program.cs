@@ -1,3 +1,5 @@
+using WebApi;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -14,5 +16,24 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+List<Event> eventList = [
+        new Event() { Id = 1, Title = "Sample Event" },
+        new Event() { Id = 2, Title = "Dance Party" },
+        new Event() { Id = 3, Title = "Christmass Dinner" }
+    ];
+
+app.MapGet("/events", () => eventList);
+
+app.MapGet("/events/{id}", (int id) =>
+{
+    var @event = eventList.FirstOrDefault(e => e.Id == id);
+    if (@event is null)
+    {
+        return Results.NotFound();
+    }
+
+    return Results.Ok(@event);
+});
 
 app.Run();
