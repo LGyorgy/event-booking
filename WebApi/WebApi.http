@@ -9,3 +9,7 @@ GET {{WebApi_HostAddress}}/events/2
 ###
 
 GET {{WebApi_HostAddress}}/events/999
+
+###
+
+GET {{WebApi_HostAddress}}/events/abc
