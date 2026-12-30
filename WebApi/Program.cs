@@ -37,7 +37,7 @@ app.MapGet("/events/{id}", (int id) =>
     return Results.Ok(@event);
 });
 
-app.MapPost("/events", (EventPostDto eventDto) =>
+app.MapPost("/events", (EventPostDto eventDto, HttpContext http) =>
 {
     var @event = new Event()
     {
@@ -47,6 +47,8 @@ app.MapPost("/events", (EventPostDto eventDto) =>
         StartTime = eventDto.StartTime!.Value
     };
     eventList.Add(@event);
+
+    return Results.Created($"/events/{@event.Id}", @event);
 });
 
 app.Run();
