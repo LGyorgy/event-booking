@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddValidation();
 
 var app = builder.Build();
 
@@ -43,7 +44,7 @@ app.MapPost("/events", (EventPostDto eventDto) =>
         Id = eventList.Count + 1,
         Title = eventDto.Title,
         Capacity = eventDto.Capacity,
-        StartTime = eventDto.StartTime
+        StartTime = eventDto.StartTime!.Value
     };
     eventList.Add(@event);
 });

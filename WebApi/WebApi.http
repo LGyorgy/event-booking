@@ -17,3 +17,31 @@ GET {{WebApi_HostAddress}}/events/abc
 ###
 
 Post {{WebApi_HostAddress}}/events
+Content-Type: application/json
+
+{
+    "Title": "New Years Eve Party",
+    "StartTime": "2026-12-31T18:30:00Z",
+    "Capacity": 30
+}
+
+###
+
+Post {{WebApi_HostAddress}}/events
+Content-Type: application/json
+
+{
+    "Title": "",
+    "StartTime": "2026-12-31T18:30:00Z",
+    "Capacity": 30
+}
+
+###
+
+Post {{WebApi_HostAddress}}/events
+Content-Type: application/json
+
+{
+    "Title": "New Years Eve Party",
+    "Capacity": 30
+}

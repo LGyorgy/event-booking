@@ -1,9 +1,15 @@
-﻿namespace WebApi
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace WebApi;
+
+public class EventPostDto
 {
-    public class EventPostDto
-    {
-        public string Title { get; set; }
-        public DateTime StartTime { get; set; }
-        public int Capacity { get; set; }
-    }
+    [Required, MaxLength(100)]
+    public string Title { get; set; }
+
+    [Required]
+    public DateTime? StartTime { get; set; }
+
+    [Range(1, int.MaxValue)]
+    public int Capacity { get; set; }
 }
