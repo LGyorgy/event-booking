@@ -36,4 +36,16 @@ app.MapGet("/events/{id}", (int id) =>
     return Results.Ok(@event);
 });
 
+app.MapPost("/events", (EventPostDto eventDto) =>
+{
+    var @event = new Event()
+    {
+        Id = eventList.Count + 1,
+        Title = eventDto.Title,
+        Capacity = eventDto.Capacity,
+        StartTime = eventDto.StartTime
+    };
+    eventList.Add(@event);
+});
+
 app.Run();
