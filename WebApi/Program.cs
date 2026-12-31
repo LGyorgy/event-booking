@@ -37,7 +37,7 @@ app.MapGet("/events/{id}", (int id) =>
     return Results.Ok(@event);
 });
 
-app.MapPost("/events", (EventPostDto eventDto, HttpContext http) =>
+app.MapPost("/events", (EventPostDto eventDto) =>
 {
     var @event = new Event()
     {
