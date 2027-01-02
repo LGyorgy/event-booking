@@ -11,14 +11,18 @@ builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
-app.UseStatusCodePages();
-
 // Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler();
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
+app.UseStatusCodePages();
 app.UseHttpsRedirection();
 
 List<Event> eventList = [
@@ -53,5 +57,7 @@ app.MapPost("/events", (EventPostDto eventDto) =>
 
     return Results.Created($"/events/{@event.Id}", @event);
 });
+
+app.MapGet("/boom", string () => throw new InvalidOperationException("secret"));
 
 app.Run();
