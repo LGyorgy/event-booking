@@ -58,6 +58,4 @@ app.MapPost("/events", (EventPostDto eventDto) =>
     return Results.Created($"/events/{@event.Id}", @event);
 });
 
-app.MapGet("/boom", string () => throw new InvalidOperationException("secret"));
-
 app.Run();
