@@ -56,3 +56,15 @@ Content-Type: application/json
     "Title": "New Years Eve Party",
     "Capacity": 30
 }
+
+###
+
+Post {{WebApi_HostAddress}}/events
+Content-Type: application/json
+
+{
+    "Title": 
+
+###
+
+Post {{WebApi_HostAddress}}/nope
